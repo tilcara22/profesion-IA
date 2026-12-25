@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="color-scheme" content="light">
+  <title>profesion-IA · ¿La IA va a romper tu profesión?</title>
+  <meta name="description" content="Test de resistencia laboral en 2 minutos: descubre qué parte de tu profesión se automatiza, qué parte se queda y cómo moverte a tu favor. Sin registro. Tu resultado, en tu propio WhatsApp.">
+  <meta property="og:title" content="profesion-IA · ¿La IA va a romper tu profesión?">
+  <meta property="og:description" content="Haz el test de 2 minutos y recibe tu radiografía laboral en tu propio WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311130f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='900' fill='%23d9ff57'%3EIA%3C/text%3E%3C/svg%3E">
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <a class="skip-link" id="skipLink" href="#mainContent">Saltar al contenido</a>
+
+  <!-- ================= LANDING ================= -->
+  <section id="view-landing" class="view landing is-active" aria-labelledby="heroTitle">
+    <canvas id="landingBg" class="landing-bg" aria-hidden="true"></canvas>
+
+    <header class="landing-nav container">
+      <div class="brand" aria-label="profesion-IA">profesion<span class="brand-badge">-IA</span></div>
+      <button class="sound-btn sound-btn-hero" type="button" data-sound-toggle aria-pressed="false" aria-label="Activar sonido ambiental" title="Activar sonido">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-text" data-sound-label>Activar sonido</span>
+      </button>
+    </header>
+
+    <main id="mainContent" class="hero container" tabindex="-1">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Test de resistencia laboral</p>
+        <h1 id="heroTitle">
+          <span class="h1-line"><span class="h1-in" style="--i:0">¿La IA va a </span></span>
+          <span class="h1-line"><span class="h1-in" style="--i:1"><em>romper</em> tu </span></span>
+          <span class="h1-line"><span class="h1-in" style="--i:2">profesión?</span></span>
+        </h1>
+        <p class="hero-lead hero-rise" style="--d:.58s">En 2 minutos: qué parte de tu trabajo se automatiza, qué parte se queda y cómo jugar a tu favor.</p>
+
+        <div class="hero-cta hero-rise" style="--d:.7s">
+          <button class="btn btn-primary btn-xl" id="startBtn" type="button">
+            <span>Hacer el test</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="hero-meta">7 preguntas · Sin registro · Resultado en tu WhatsApp</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="landing-foot container hero-rise" style="--d:.86s">
+      <ul class="hero-filters" aria-label="Los tres filtros que evalúa el test">
+        <li><span class="hf-num">01</span> Manos</li>
+        <li><span class="hf-num">02</span> Crisis</li>
+        <li><span class="hf-num">03</span> Demografía</li>
+      </ul>
+      <p class="landing-note">Tus respuestas se quedan en tu dispositivo.</p>
+    </footer>
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section id="view-test" class="view test" aria-labelledby="questionTitle" hidden>
+    <div class="test-shell">
+      <header class="test-head">
+        <div class="brand brand-sm" aria-label="profesion-IA">profesion<span class="brand-badge">-IA</span></div>
+        <div class="test-head-right">
+          <span class="test-count" id="stepCount">01 / 07</span>
+          <button class="sound-btn sound-btn-compact" type="button" data-sound-toggle aria-pressed="false" aria-label="Activar sonido ambiental" title="Activar sonido">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress" id="progressBar" role="progressbar" aria-label="Progreso del test" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"></div>
+
+      <main class="test-main" id="testMain" tabindex="-1"></main>
+
+      <footer class="test-foot">
+        <div class="test-foot-inner">
+          <button class="btn btn-ghost" id="backBtn" type="button"><span aria-hidden="true">←</span> Atrás</button>
+          <span class="foot-note" id="footNote"></span>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="view-result" class="view result" aria-labelledby="resultTitle" hidden>
+    <header class="result-nav container-wide">
+      <div class="brand brand-sm" aria-label="profesion-IA">profesion<span class="brand-badge">-IA</span></div>
+      <div class="nav-right">
+        <span class="nav-pill"><i class="dot" aria-hidden="true"></i> Test completado</span>
+        <button class="sound-btn sound-btn-compact" type="button" data-sound-toggle aria-pressed="false" aria-label="Activar sonido ambiental" title="Activar sonido">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="result-wrap container-wide" id="resultContent" tabindex="-1"></main>
+
+    <footer class="result-footer container-wide">
+      <p><strong>profesion-IA</strong> es una herramienta educativa de autoevaluación. No predice el futuro de tu carrera ni garantiza empleo: los filtros son una simplificación útil, no una verdad absoluta. Tus respuestas se calculan en este dispositivo y no se envían a ningún servidor.</p>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Este test necesita JavaScript activado para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</div>
+  </noscript>
+
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>

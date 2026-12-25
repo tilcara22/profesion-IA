@@ -1,0 +1,350 @@
+/* ============================================================
+   profesion-IA · portada minimalista con fondo animado
+   ============================================================ */
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+  isolation: isolate;
+}
+
+.landing-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.landing-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: clamp(16px, 3vh, 28px);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(28px, 6vh, 64px);
+  padding-bottom: clamp(20px, 4vh, 44px);
+}
+
+.hero:focus {
+  outline: none;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 1060px;
+}
+
+.eyebrow {
+  margin-bottom: clamp(18px, 3vh, 30px);
+}
+
+.eyebrow-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+}
+
+.eyebrow-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  animation: dotPing 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s infinite;
+}
+
+@keyframes dotPing {
+  0% { transform: scale(0.4); opacity: 0.55; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+
+.hero h1 {
+  font-size: clamp(2.55rem, 11.8vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.058em;
+  line-height: 0.92;
+}
+
+.h1-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.h1-in {
+  display: inline-block;
+  transform: translateY(118%);
+  animation: lineUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.085s + 0.08s);
+  will-change: transform;
+}
+
+@keyframes lineUp {
+  from { transform: translateY(118%); }
+  to { transform: translateY(0); }
+}
+
+.hero h1 em {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.06em 0 0.02em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 em::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.03em;
+  right: -0.05em;
+  bottom: 0.04em;
+  height: 0.44em;
+  background: var(--lime);
+  border-radius: 3px;
+  transform: rotate(-1.4deg) scaleX(1);
+  transform-origin: left center;
+  animation: markIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both;
+}
+
+@keyframes markIn {
+  from { transform: rotate(-1.4deg) scaleX(0); }
+  to { transform: rotate(-1.4deg) scaleX(1); }
+}
+
+.hero-rise {
+  animation: riseIn 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-lead {
+  max-width: 60ch;
+  margin-top: clamp(20px, 3.4vh, 32px);
+  color: var(--ink-2);
+  font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: clamp(24px, 4vh, 40px);
+}
+
+.hero-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.hero-cta .btn-xl {
+  min-height: 66px;
+  padding: 16px 18px 16px 32px;
+  font-size: 1.1rem;
+}
+
+.hero-cta .btn-xl:not(:disabled) {
+  animation: ctaPulse 4.2s ease-out 1.8s infinite;
+}
+
+@keyframes ctaPulse {
+  0% { box-shadow: 0 16px 32px rgba(18, 20, 15, 0.16), 0 0 0 0 rgba(18, 20, 15, 0.22); }
+  58%, 100% { box-shadow: 0 16px 32px rgba(18, 20, 15, 0.16), 0 0 0 18px rgba(18, 20, 15, 0); }
+}
+
+.landing-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-top: 16px;
+  padding-bottom: clamp(18px, 3vh, 28px);
+}
+
+.hero-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-filters li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hf-num {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.landing-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+/* ---------- portada en escritorio ---------- */
+@media (min-width: 1040px) {
+  .hero {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .hero-copy {
+    max-width: 1120px;
+  }
+
+  .eyebrow {
+    margin-bottom: 26px;
+    font-size: 0.78rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(5.4rem, 8.9vw, 8.7rem);
+    line-height: 0.9;
+  }
+
+  .hero-lead {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sound-btn-hero {
+    gap: 7px;
+    padding: 8px 12px 8px 10px;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero {
+    padding-top: 24px;
+    padding-bottom: 18px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 0.67rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-lead {
+    margin-top: 20px;
+    font-size: 1rem;
+    line-height: 1.52;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .hero-cta .btn-xl {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-meta {
+    width: 100%;
+    text-align: center;
+    font-size: 0.77rem;
+  }
+
+  .landing-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 20px;
+  }
+
+  .hero-filters {
+    gap: 8px 16px;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+
+  .landing-note {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .landing-nav .brand {
+    font-size: 1.12rem;
+  }
+
+  .sound-btn-hero {
+    gap: 6px;
+    padding: 7px 9px 7px 8px;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .sound-btn-hero .eq {
+    width: 12px;
+    height: 12px;
+    gap: 2px;
+  }
+
+  .hero-filters {
+    gap: 8px 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
